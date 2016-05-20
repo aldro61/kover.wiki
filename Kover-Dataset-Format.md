@@ -30,6 +30,16 @@ FILE_CONTENTS {
 
 ## Top Level (/)
 
+This group has the following attributes:
+* compression: the level of gzip compression (0-9)
+* created: 
+* genome_source: the source for the genomic data (e.g.: path to data file)
+* genome_source_type: the type of genomic data (e.g.: tsv)
+* phenotype_metadata_source: the source for the metadata (e.g.: path to data file)
+* phenotype_name: a user specified name for the phenotype
+* uuid: a unique identifier for the kover dataset
+
+
 ### Dataset: genome_identifiers
 
 This dataset contains the identifier of each genome.
@@ -53,7 +63,11 @@ This dataset gives the label (0 or 1) assigned to each genome. The size should m
 
 ## The splits group (/splits)
 
-This group contains one sub-group for each partition of the dataset (split) that has been defined by the user.
+This group contains one sub-group for each partition of the dataset (split) that has been defined by the user. Each partition sub-group has the following attributes:
+* n_folds: The number of cross-validation folds contained i
+* random_seed: The random seed that was used for data partitioning.
+* test_proportion: The proportion of examples that are in the testing set.
+* train_proportion: The proportion of examples that are in the training set.
 
 ### Dataset: test_genome_idx
 

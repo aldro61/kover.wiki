@@ -1,0 +1,57 @@
+Kover datasets are HDF5 files. They are structured as follows:
+
+```
+HDF5 "example.kover" {
+FILE_CONTENTS {
+ group      /
+    dataset    /genome_identifiers
+    dataset    /kmer_by_matrix_column
+    dataset    /kmer_matrix
+    dataset    /kmer_sequences
+    dataset    /phenotype
+ 
+    group      /splits
+       group      /splits/my_split_name_1
+          dataset    /splits/my_split_name_1/test_genome_idx
+          dataset    /splits/my_split_name_1/train_genome_idx
+          dataset    /splits/my_split_name_1/unique_risk_by_anti_kmer
+          dataset    /splits/my_split_name_1/unique_risk_by_kmer
+          dataset    /splits/my_split_name_1/unique_risks
+
+       group      /splits/my_split_name_2
+          dataset    /splits/my_split_name_2/test_genome_idx
+          dataset    /splits/my_split_name_2/train_genome_idx
+          dataset    /splits/my_split_name_2/unique_risk_by_anti_kmer
+          dataset    /splits/my_split_name_2/unique_risk_by_kmer
+          dataset    /splits/my_split_name_2/unique_risks
+ }
+}
+```
+
+## Top Level (/)
+
+### Dataset: genome_identifiers
+
+This dataset contains the identifier of each genome.
+
+### Dataset: kmer_by_matrix_column
+
+This dataset contains the index of the k-mer sequence (in dataset:kmer_sequences) that is associated to each column of the k-mer matrix.
+
+### Dataset: kmer_matrix
+
+This dataset gives the presence/absence (1 and 0, respectively) of each k-mer in each genome. The binary values in the columns are packed into integers. The number of rows should be the size of dataset:genome_identifiers divided by the size of the integers used for bit packing the columns. The number of columns should match the size of dataset:kmer_sequences and dataset:kmer_by_matrix_column.
+
+### Dataset: kmer_sequences
+
+This dataset gives the sequence of each k-mer in the dataset. Its size should match the number of columns in dataset:kmer_matrix and in dataset:kmer_by_matrix_column.
+
+### Dataset: phenotype
+
+This dataset gives the label (0 or 1) assigned to each genome. The size should match the size of dataset:genome_identifiers.
+
+
+## The splits group (/splits)
+
+This group contains one entry for each partition of the dataset that has been defined by the user.
+

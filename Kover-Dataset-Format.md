@@ -1,4 +1,4 @@
-Kover datasets are HDF5 files. They are structured as follows:
+Kover datasets are [HDF5](https://www.hdfgroup.org/HDF5/) files. They are structured as follows:
 
 ```
 HDF5 "example.kover" {

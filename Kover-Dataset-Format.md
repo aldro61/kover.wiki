@@ -53,5 +53,24 @@ This dataset gives the label (0 or 1) assigned to each genome. The size should m
 
 ## The splits group (/splits)
 
-This group contains one entry for each partition of the dataset that has been defined by the user.
+This group contains one sub-group for each partition of the dataset (split) that has been defined by the user.
 
+### Dataset: test_genome_idx
+
+This dataset contains the indices of the genomes, with respect to dataset:kmer_matrix and dataset:genome_identifiers that belong to the testing set for the split.
+
+### Dataset: train_genome_idx
+
+This dataset contains the indices of the genomes, with respect to dataset:kmer_matrix and dataset:genome_identifiers that belong to the training set for the split.
+
+### Dataset: unique_risk_by_kmer
+
+This dataset contains the individual error rate of each k-mer at predicting the labels by its presence, i.e., the empirical risk of presence(k-mer). The value that is stored is not the actual error rate, but the index of the unique error rate value in dataset:unique_risks.
+
+### Dataset: unique_risk_by_anti_kmer
+
+This dataset contains the individual error rate of each k-mer at predicting the labels by its absence, i.e., the empirical risk of absence(k-mer). The value that is stored is not the actual error rate, but the index of the unique error rate value in dataset:unique_risks.
+
+### Dataset: unique_risks
+
+This dataset contains the unique empirical risk values obtained in dataset:unique_risk_by_kmer and dataset:unique_risk_by_anti_kmer. This reduces the memory requirements of loading and storing the empirical risk for each k-mer/anti-kmer, since there are often less unique values than the total number of k-mers.

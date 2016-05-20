@@ -1,0 +1,1 @@
+The version numbers for Kover are based on Semantic Versioning 2.0.0 ([details](http://semver.org/)).

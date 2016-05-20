@@ -32,6 +32,7 @@ FILE_CONTENTS {
                 dataset    /splits/my_split_name_2/folds/fold_1/unique_risk_by_anti_kmer
                 dataset    /splits/my_split_name_2/folds/fold_1/unique_risk_by_kmer
                 dataset    /splits/my_split_name_2/folds/fold_1/unique_risks
+
              group      /splits/my_split_name_2/folds/fold_2
                 dataset    /splits/my_split_name_2/folds/fold_2/test_genome_idx
                 dataset    /splits/my_split_name_2/folds/fold_2/train_genome_idx

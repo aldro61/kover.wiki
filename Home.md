@@ -1,1 +1,3 @@
-Welcome to the kover wiki!
+Welcome to the Kover wiki!
+
+[[Developer]]

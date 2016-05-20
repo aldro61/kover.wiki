@@ -88,3 +88,7 @@ This dataset contains the individual error rate of each k-mer at predicting the 
 ### Dataset: unique_risks
 
 This dataset contains the unique empirical risk values obtained in dataset:unique_risk_by_kmer and dataset:unique_risk_by_anti_kmer. This reduces the memory requirements of loading and storing the empirical risk for each k-mer/anti-kmer, since there are often less unique values than the total number of k-mers.
+
+## The folds group (/splits/split_name/folds)
+
+This group contains one sub-group for each cross-validation fold that is available. The number of cross-validation folds is specified by the user when creating the split. Each fold corresponds to a partition of the data in the training set of the split. The fold sub-groups have the exact same structure as the split sub-groups.
